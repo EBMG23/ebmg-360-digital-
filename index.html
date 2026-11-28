@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EBMG 360 Digital — Soluciones Digitales 360° con IA</title>
+<meta name="description" content="Desarrollo Web, Inteligencia Artificial, Diseño Gráfico, Formación y Apoyo Académico. Todo en un solo ecosistema digital." />
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.0/index.css" />
+
+<style>
+  :root{
+    --bg-0:#05070d;
+    --bg-1:#0a0f1c;
+    --bg-2:#111827;
+    --surface:#0f172a;
+    --surface-2:#1e293b;
+    --border:rgba(148,163,184,.12);
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+    --dim:#64748b;
+    --cyan:#00d9ff;
+    --cyan-2:#22d3ee;
+    --violet:#a855f7;
+    --violet-2:#7c3aed;
+    --pink:#ec4899;
+    --green:#10b981;
+    --grad-main: linear-gradient(135deg,#00d9ff 0%,#a855f7 50%,#ec4899 100%);
+    --grad-soft: linear-gradient(135deg,rgba(0,217,255,.15),rgba(168,85,247,.15));
+    --shadow-glow: 0 0 40px rgba(0,217,255,.25), 0 0 80px rgba(168,85,247,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg-0);
+    color:var(--text);
+    overflow-x:hidden;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1240px;margin:0 auto;padding:0 24px}
+  .gradient-text{background:var(--grad-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ===== NAV ===== */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    backdrop-filter:blur(20px);
+    background:rgba(5,7,13,.7);
+    border-bottom:1px solid var(--border);
+    transition:all .3s;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;max-width:1240px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk';font-weight:700;font-size:1.15rem}
+  .logo-img{
+    height:64px;width:64px;
+    border-radius:50%;
+    object-fit:cover;
+    transition:all .3s;
+    filter:drop-shadow(0 0 10px rgba(0,217,255,.4));
+    border:2px solid rgba(0,217,255,.3);
+  }
+  .logo:hover .logo-img{
+    transform:scale(1.08) rotate(-5deg);
+    border-color:var(--cyan);
+    filter:drop-shadow(0 0 15px rgba(0,217,255,.6));
+  }
+  .logo-text{display:flex;flex-direction:column;line-height:1}
+  .logo-text .brand{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+  .logo-text small{color:var(--muted);font-weight:400;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;margin-top:2px}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--muted);font-size:.92rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{display:flex;gap:10px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 20px;border-radius:10px;
+    font-weight:600;font-size:.9rem;
+    cursor:pointer;border:none;transition:all .25s;
+    font-family:inherit;
+  }
+  .btn-primary{
+    background:var(--grad-main);color:#0a0f1c;
+    box-shadow:0 4px 20px rgba(0,217,255,.3);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,217,255,.45)}
+  .btn-ghost{
+    background:rgba(255,255,255,.04);color:var(--text);
+    border:1px solid var(--border);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--cyan)}
+  .btn-whatsapp{background:#25D366;color:#fff}
+  .btn-whatsapp:hover{background:#1fb957;transform:translateY(-2px)}
+  .hamburger{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:8px}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;min-height:100vh;
+    padding:140px 0 80px;
+    overflow:hidden;
+    display:flex;align-items:center;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,217,255,.15),transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 50%,rgba(168,85,247,.12),transparent 60%),
+      radial-gradient(ellipse 60% 50% at 20% 80%,rgba(236,72,153,.08),transparent 60%);
+  }
+  .grid-bg{
+    position:absolute;inset:0;z-index:0;
+    background-image:
+      linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 80%);
+  }
+  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 14px;border-radius:100px;
+    background:rgba(0,217,255,.08);
+    border:1px solid rgba(0,217,255,.25);
+    color:var(--cyan);font-size:.82rem;font-weight:500;
+    margin-bottom:24px;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .hero h1{
+    font-size:clamp(2.2rem,5vw,3.8rem);
+    font-weight:700;
+    margin-bottom:22px;
+  }
+  .hero p.lead{
+    font-size:1.12rem;color:var(--muted);
+    max-width:560px;margin-bottom:32px;
+  }
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+  .hero-stats{display:flex;gap:36px;flex-wrap:wrap}
+  .stat .num{font-family:'Space Grotesk';font-size:1.8rem;font-weight:700;background:var(--grad-main);-webkit-background-clip:text;color:transparent}
+  .stat .lbl{font-size:.82rem;color:var(--muted)}
+
+  .hero-visual{
+    position:relative;aspect-ratio:1/1;max-width:520px;margin-left:auto;
+  }
+  .orb{
+    position:absolute;inset:0;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 30%,rgba(0,217,255,.4),transparent 50%),
+      radial-gradient(circle at 70% 70%,rgba(168,85,247,.4),transparent 50%),
+      radial-gradient(circle at 50% 50%,rgba(236,72,153,.3),transparent 60%);
+    filter:blur(40px);
+    animation:orbFloat 8s ease-in-out infinite;
+  }
+  @keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(10px,-20px) scale(1.05)}}
+  .ring{
+    position:absolute;inset:10%;
+    border-radius:50%;
+    border:1px dashed rgba(0,217,255,.3);
+    animation:spin 30s linear infinite;
+  }
+  .ring.r2{inset:20%;border-color:rgba(168,85,247,.3);animation-duration:20s;animation-direction:reverse}
+  .ring.r3{inset:30%;border-color:rgba(236,72,153,.3);animation-duration:15s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .core{
+    position:absolute;inset:35%;border-radius:50%;
+    background:var(--grad-main);
+    display:grid;place-items:center;
+    box-shadow:var(--shadow-glow);
+    font-family:'Space Grotesk';font-weight:800;font-size:2rem;color:#0a0f1c;
+  }
+  .floating-card{
+    position:absolute;padding:12px 16px;border-radius:12px;
+    background:rgba(15,23,42,.85);backdrop-filter:blur(10px);
+    border:1px solid var(--border);
+    display:flex;align-items:center;gap:10px;
+    font-size:.85rem;font-weight:500;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    animation:float 4s ease-in-out infinite;
+  }
+  .floating-card .ico{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:1rem}
+  .fc1{top:10%;left:-5%;animation-delay:0s}
+  .fc1 .ico{background:rgba(0,217,255,.15);color:var(--cyan)}
+  .fc2{top:40%;right:-8%;animation-delay:1s}
+  .fc2 .ico{background:rgba(168,85,247,.15);color:var(--violet)}
+  .fc3{bottom:15%;left:0;animation-delay:2s}
+  .fc3 .ico{background:rgba(236,72,153,.15);color:var(--pink)}
+  .fc4{bottom:5%;right:5%;animation-delay:1.5s}
+  .fc4 .ico{background:rgba(16,185,129,.15);color:var(--green)}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  /* ===== SECTIONS ===== */
+  section{padding:100px 0;position:relative}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 60px}
+  .section-head .eyebrow{
+    color:var(--cyan);font-size:.85rem;font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;
+  }
+  .section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:16px}
+  .section-head p{color:var(--muted);font-size:1.05rem}
+
+  /* ===== SERVICES ===== */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .service-card{
+    position:relative;padding:32px;border-radius:20px;
+    background:linear-gradient(180deg,rgba(30,41,59,.5),rgba(15,23,42,.3));
+    border:1px solid var(--border);
+    overflow:hidden;transition:all .35s;
+  }
+  .service-card::before{
+    content:"";position:absolute;inset:0;border-radius:20px;
+    background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(0,217,255,.08),transparent 40%);
+    opacity:0;transition:opacity .3s;pointer-events:none;
+  }
+  .service-card:hover::before{opacity:1}
+  .service-card:hover{transform:translateY(-6px);border-color:rgba(0,217,255,.3)}
+  .svc-icon{
+    width:56px;height:56px;border-radius:14px;
+    display:grid;place-items:center;font-size:1.5rem;
+    margin-bottom:20px;
+  }
+  .svc-1 .svc-icon{background:rgba(0,217,255,.12);color:var(--cyan)}
+  .svc-2 .svc-icon{background:rgba(168,85,247,.12);color:var(--violet)}
+  .svc-3 .svc-icon{background:rgba(236,72,153,.12);color:var(--pink)}
+  .svc-4 .svc-icon{background:rgba(16,185,129,.12);color:var(--green)}
+  .service-card h3{font-size:1.25rem;margin-bottom:10px}
+  .service-card p{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+  .service-card ul{list-style:none;margin-bottom:22px}
+  .service-card li{font-size:.88rem;color:var(--muted);padding:5px 0 5px 22px;position:relative}
+  .service-card li::before{content:"▸";position:absolute;left:0;color:var(--cyan)}
+  .svc-link{color:var(--cyan);font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:gap .2s}
+  .svc-link:hover{gap:10px}
+
+  /* ===== COURSES ===== */
+  .courses{background:linear-gradient(180deg,transparent,rgba(168,85,247,.03),transparent)}
+  .courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .course-card{
+    padding:28px;border-radius:18px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    transition:all .3s;
+    position:relative;overflow:hidden;
+  }
+  .course-card:hover{border-color:var(--violet);transform:translateY(-4px)}
+  .course-tag{
+    display:inline-block;padding:4px 10px;border-radius:6px;
+    background:rgba(168,85,247,.15);color:var(--violet);
+    font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .course-card h4{font-size:1.1rem;margin-bottom:10px}
+  .course-card p{color:var(--muted);font-size:.88rem;margin-bottom:16px}
+  .course-meta{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border);font-size:.82rem;color:var(--dim)}
+
+  /* ===== ACADEMIC ===== */
+  .academic-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .academic-visual{
+    position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;
+    background:linear-gradient(135deg,rgba(0,217,255,.1),rgba(168,85,247,.1));
+    border:1px solid var(--border);
+    display:grid;place-items:center;
+  }
+  .academic-visual img{width:100%;height:100%;object-fit:cover}
+  .academic-list{display:flex;flex-direction:column;gap:18px}
+  .academic-item{
+    padding:20px 22px;border-radius:14px;
+    background:var(--surface);border:1px solid var(--border);
+    display:flex;gap:16px;align-items:flex-start;
+    transition:all .25s;
+  }
+  .academic-item:hover{border-color:var(--cyan);background:var(--surface-2)}
+  .academic-item .num{
+    flex-shrink:0;width:40px;height:40px;border-radius:10px;
+    background:var(--grad-soft);border:1px solid rgba(0,217,255,.25);
+    display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;color:var(--cyan);
+  }
+  .academic-item h4{font-size:1.05rem;margin-bottom:4px}
+  .academic-item p{color:var(--muted);font-size:.9rem}
+
+  /* ===== CTA BAND ===== */
+  .cta-band{
+    margin:60px auto;max-width:1180px;
+    padding:50px 40px;border-radius:24px;
+    background:
+      radial-gradient(ellipse at top left,rgba(0,217,255,.2),transparent 50%),
+      radial-gradient(ellipse at bottom right,rgba(168,85,247,.2),transparent 50%),
+      var(--surface);
+    border:1px solid var(--border);
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-band h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:12px}
+  .cta-band p{color:var(--muted);margin-bottom:26px;max-width:560px;margin-left:auto;margin-right:auto}
+  .cta-band .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--bg-1);
+    border-top:1px solid var(--border);
+    padding:70px 0 30px;
+    margin-top:60px;
+  }
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  .footer-col h5{font-size:.85rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text);margin-bottom:18px}
+  .footer-col a,.footer-col p{display:block;color:var(--muted);font-size:.9rem;padding:5px 0;transition:color .2s}
+  .footer-col a:hover{color:var(--cyan)}
+  .footer-about p{margin:14px 0 20px;max-width:320px}
+  .social-row{display:flex;gap:10px}
+  .social-row a{
+    width:40px;height:40px;border-radius:10px;
+    background:var(--surface);border:1px solid var(--border);
+    display:grid;place-items:center;transition:all .25s;
+    padding:0;
+  }
+  .social-row a:hover{transform:translateY(-3px);border-color:var(--cyan);color:var(--cyan)}
+  .footer-bottom{
+    padding-top:26px;border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    color:var(--dim);font-size:.85rem;
+  }
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .wa-float{
+    position:fixed;bottom:28px;right:28px;z-index:90;
+    width:60px;height:60px;border-radius:50%;
+    background:#25D366;color:#fff;
+    display:grid;place-items:center;
+    box-shadow:0 8px 30px rgba(37,211,102,.45);
+    transition:all .3s;cursor:pointer;
+  }
+  .wa-float:hover{transform:scale(1.1)}
+  .wa-float::after{
+    content:"";position:absolute;inset:-4px;border-radius:50%;
+    border:2px solid #25D366;opacity:.6;
+    animation:waPulse 2s infinite;
+  }
+  @keyframes waPulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.4);opacity:0}}
+
+  /* ===== AI CHATBOT WIDGET ===== */
+  .bot-launcher{
+    position:fixed;bottom:28px;left:28px;z-index:90;
+    width:60px;height:60px;border-radius:50%;
+    background:var(--grad-main);color:#0a0f1c;
+    display:grid;place-items:center;
+    box-shadow:var(--shadow-glow);
+    cursor:pointer;transition:all .3s;
+    border:none;
+  }
+  .bot-launcher:hover{transform:scale(1.08) rotate(8deg)}
+  .bot-launcher .pulse{
+    position:absolute;top:6px;right:6px;
+    width:14px;height:14px;border-radius:50%;
+    background:var(--green);border:2px solid var(--bg-0);
+  }
+  .bot-window{
+    position:fixed;bottom:100px;left:28px;z-index:91;
+    width:380px;max-width:calc(100vw - 40px);
+    height:560px;max-height:calc(100vh - 140px);
+    background:var(--bg-1);
+    border:1px solid var(--border);
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5),var(--shadow-glow);
+    display:none;flex-direction:column;overflow:hidden;
+    animation:slideUp .35s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .bot-window.open{display:flex}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .bot-header{
+    padding:18px 20px;
+    background:linear-gradient(135deg,rgba(0,217,255,.12),rgba(168,85,247,.12));
+    border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:12px;
+  }
+  .bot-avatar{
+    width:48px;height:48px;border-radius:50%;
+    background:var(--grad-main);
+    display:grid;place-items:center;color:#0a0f1c;font-weight:800;
+    box-shadow:0 0 20px rgba(0,217,255,.4);
+    position:relative;
+    overflow:hidden;
+    flex-shrink:0;
+    border:2px solid rgba(0,217,255,.4);
+  }
+  .bot-avatar img{width:100%;height:100%;object-fit:cover}
+  .bot-avatar::after{
+    content:"";position:absolute;bottom:-2px;right:-2px;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--green);border:2px solid var(--bg-1);
+  }
+  .bot-header-info h4{font-size:.98rem;font-family:'Inter';font-weight:600}
+  .bot-header-info span{font-size:.78rem;color:var(--green);display:flex;align-items:center;gap:5px}
+  .bot-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px;transition:all .2s}
+  .bot-close:hover{background:var(--surface);color:var(--text)}
+  .bot-messages{
+    flex:1;overflow-y:auto;padding:20px;
+    display:flex;flex-direction:column;gap:12px;
+    scrollbar-width:thin;scrollbar-color:var(--surface-2) transparent;
+  }
+  .bot-messages::-webkit-scrollbar{width:6px}
+  .bot-messages::-webkit-scrollbar-thumb{background:var(--surface-2);border-radius:3px}
+  .msg{display:flex;gap:10px;max-width:85%;animation:msgIn .3s}
+  @keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .msg.bot{align-self:flex-start}
+  .msg.user{align-self:flex-end;flex-direction:row-reverse}
+  .msg-bubble{
+    padding:11px 14px;border-radius:14px;
+    font-size:.9rem;line-height:1.45;
+  }
+  .msg.bot .msg-bubble{
+    background:var(--surface);border:1px solid var(--border);
+    border-top-left-radius:4px;
+  }
+  .msg.user .msg-bubble{
+    background:var(--grad-main);color:#0a0f1c;font-weight:500;
+    border-top-right-radius:4px;
+  }
+  .msg-avatar{
+    width:32px;height:32px;border-radius:50%;flex-shrink:0;
+    display:grid;place-items:center;font-size:.75rem;font-weight:700;
+    overflow:hidden;
+    border:2px solid rgba(0,217,255,.3);
+  }
+  .msg.bot .msg-avatar{background:var(--grad-main);color:#0a0f1c}
+  .msg.bot .msg-avatar img{width:100%;height:100%;object-fit:cover}
+  .msg.user .msg-avatar{background:var(--surface-2);color:var(--text)}
+  .quick-replies{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .quick-reply{
+    padding:7px 12px;border-radius:100px;
+    background:rgba(0,217,255,.08);
+    border:1px solid rgba(0,217,255,.25);
+    color:var(--cyan);font-size:.8rem;font-weight:500;
+    cursor:pointer;transition:all .2s;font-family:inherit;
+  }
+  .quick-reply:hover{background:rgba(0,217,255,.15);transform:translateY(-1px)}
+  .typing{display:flex;gap:4px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;border-top-left-radius:4px;width:fit-content}
+  .typing span{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:typing 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}
+  .typing span:nth-child(3){animation-delay:.4s}
+  @keyframes typing{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+  .bot-input{
+    padding:14px;border-top:1px solid var(--border);
+    display:flex;gap:8px;align-items:center;
+    background:var(--bg-1);
+  }
+  .bot-input input{
+    flex:1;background:var(--surface);border:1px solid var(--border);
+    color:var(--text);padding:11px 14px;border-radius:10px;
+    font-family:inherit;font-size:.9rem;outline:none;transition:border-color .2s;
+  }
+  .bot-input input:focus{border-color:var(--cyan)}
+  .bot-input button{
+    width:40px;height:40px;border-radius:10px;border:none;cursor:pointer;
+    display:grid;place-items:center;transition:all .2s;
+  }
+  .voice-btn{background:rgba(168,85,247,.15);color:var(--violet)}
+  .voice-btn:hover{background:rgba(168,85,247,.25)}
+  .voice-btn.recording{background:var(--pink);color:#fff;animation:recPulse 1s infinite}
+  @keyframes recPulse{0%,100%{box-shadow:0 0 0 0 rgba(236,72,153,.5)}50%{box-shadow:0 0 0 8px rgba(236,72,153,0)}}
+  .send-btn{background:var(--grad-main);color:#0a0f1c}
+  .send-btn:hover{transform:scale(1.05)}
+  .send-btn:disabled{opacity:.4;cursor:not-allowed}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:960px){
+    .hero-inner{grid-template-columns:1fr;gap:40px}
+    .hero-visual{max-width:380px;margin:0 auto}
+    .academic-grid{grid-template-columns:1fr;gap:30px}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+    .nav-links{display:none}
+    .hamburger{display:block}
+    .nav-links.open{
+      display:flex;position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;padding:20px 24px;gap:16px;
+      background:var(--bg-1);border-bottom:1px solid var(--border);
+    }
+  }
+  @media (max-width:560px){
+    .footer-grid{grid-template-columns:1fr}
+    .hero{padding:110px 0 60px}
+    section{padding:70px 0}
+    .bot-window{left:10px;right:10px;bottom:90px;width:auto}
+    .bot-launcher,.wa-float{width:54px;height:54px}
+    .wa-float{bottom:20px;right:20px}
+    .bot-launcher{bottom:20px;left:20px}
+    .hero-stats{gap:22px}
+    .nav-cta .btn-ghost{display:none}
+    .logo-img{height:52px;width:52px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230a0f1c'/%3E%3Cstop offset='1' stop-color='%2305070d'/%3E%3C/linearGradient%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e0e8f0'/%3E%3Cstop offset='0.5' stop-color='%238899aa'/%3E%3Cstop offset='1' stop-color='%23334455'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300d9ff'/%3E%3Cstop offset='1' stop-color='%230066cc'/%3E%3C/linearGradient%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300d9ff'/%3E%3Cstop offset='1' stop-color='%230055ff'/%3E%3C/linearGradient%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='2' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='98' fill='url(%23bg)'/%3E%3Ctext x='100' y='95' font-family='Arial Black, sans-serif' font-weight='900' font-size='32' fill='url(%23g1)' text-anchor='middle'%3EEBMG%3C/text%3E%3Ctext x='100' y='130' font-family='Arial Black, sans-serif' font-weight='900' font-size='32' fill='url(%23g2)' filter='url(%23glow)' text-anchor='middle'%3E360%3C/text%3E%3Ctext x='100' y='155' font-family='Arial, sans-serif' font-weight='400' font-size='11' fill='%2399aabb' letter-spacing='4' text-anchor='middle'%3EDIGITAL%3C/text%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='url(%23g3)' stroke-width='3' filter='url(%23glow)'/%3E%3Cpath d='M 100 15 A 85 85 0 1 1 15 100' fill='none' stroke='url(%23g3)' stroke-width='3' stroke-linecap='round' filter='url(%23glow)'/%3E%3Cpolygon points='15,90 5,100 15,110' fill='%2300d9ff' filter='url(%23glow)'/%3E%3C/svg%3E" alt="EBMG 360 Digital" class="logo-img" />
+      <div class="logo-text">
+        <span class="brand">EBMG <span class="gradient-text">360</span></span>
+        <small>Digital</small>
+      </div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#servicios">Servicios</a>
+      <a href="#cursos">Academia IA</a>
+      <a href="#academico">Académico</a>
+    </div>
+    <div class="nav-cta">
+      <a href="https://instagram.com/ezequielbenjamin1202" target="_blank" rel="noopener" class="btn btn-ghost" title="Síguenos en Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://tiktok.com/@ezequielmedina630" target="_blank" rel="noopener" class="btn btn-ghost" title="Síguenos en TikTok">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.87a8.16 8.16 0 0 0 4.77 1.52V7a4.85 4.85 0 0 1-1.84-.31z"/></svg>
+      </a>
+      <a href="https://wa.me/584129126548?text=Hola%20EBMG%20360%20Digital%20%F0%9F%91%8B%20Quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2.1 3.2 5 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        WhatsApp
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <div>
+      <div class="badge"><span class="dot"></span> Potenciado por Inteligencia Artificial</div>
+      <h1>Soluciones <span class="gradient-text">Digitales 360°</span> para hacer crecer tu marca, tu negocio y tu futuro.</h1>
+      <p class="lead">Desarrollo Web, Inteligencia Artificial, Diseño Gráfico, Formación Tecnológica y Apoyo Académico. Todo el ecosistema digital que necesitas, en un solo lugar.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/584129126548?text=Hola%20EBMG%20360%20%F0%9F%91%8B%20Quiero%20una%20cotizaci%C3%B3n%20personalizada." target="_blank" rel="noopener" class="btn btn-primary">
+          Cotizar mi proyecto
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <button class="btn btn-ghost" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">
+          Ver servicios
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">+120</div><div class="lbl">Proyectos entregados</div></div>
+        <div class="stat"><div class="num">24/7</div><div class="lbl">Asistente IA activo</div></div>
+        <div class="stat"><div class="num">360°</div><div class="lbl">Cobertura digital</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orb"></div>
+      <div class="ring"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="core">360°</div>
+      <div class="floating-card fc1"><div class="ico">🌐</div>Desarrollo Web</div>
+      <div class="floating-card fc2"><div class="ico">🤖</div>IA & Automatización</div>
+      <div class="floating-card fc3"><div class="ico">🎨</div>Diseño Gráfico</div>
+      <div class="floating-card fc4"><div class="ico">🎓</div>Formación</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Servicios 360°</div>
+      <h2>Todo lo que tu proyecto necesita, <span class="gradient-text">bajo un mismo techo</span></h2>
+      <p>Cuatro áreas especializadas que trabajan en sinergia para llevar tu idea, tu marca o tu negocio al siguiente nivel digital.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card svc-1">
+        <div class="svc-icon">🌐</div>
+        <h3>Desarrollo Web & Sistemas</h3>
+        <p>Sitios web, landing pages y sistemas a medida que convierten visitantes en clientes.</p>
+        <ul>
+          <li>Páginas web corporativas y portafolios</li>
+          <li>Landing pages de alta conversión</li>
+          <li>Sistemas web, CRM y dashboards</li>
+          <li>E-commerce y tiendas online</li>
+          <li>Optimización SEO y velocidad</li>
+        </ul>
+        <a href="https://wa.me/584129126548?text=Hola%20EBMG%20360%20%F0%9F%91%8B%20Me%20interesa%20el%20servicio%20de%20Desarrollo%20Web%20/%20Sistemas." target="_blank" rel="noopener" class="svc-link">Solicitar cotización →</a>
+      </div>
+
+      <div class="service-card svc-2">
+        <div class="svc-icon">🤖</div>
+        <h3>Inteligencia Artificial</h3>
+        <p>Automatiza tu negocio con IA: contenido, atención al cliente y flujos inteligentes.</p>
+        <ul>
+          <li>Contenido automatizado con IA</li>
+          <li>Chatbots y asistentes virtuales</li>
+          <li>Integración de IA en tu empresa</li>
+          <li>Flyers comerciales de alto impacto</li>
+          <li>Automatización de marketing</li>
+        </ul>
+        <a href="https://wa.me/584129126548?text=Hola%20EBMG%20360%20%F0%9F%91%8B%20Me%20interesa%20el%20servicio%20de%20Inteligencia%20Artificial." target="_blank" rel="noopener" class="svc-link">Quiero automatizar →</a>
+      </div>
+
+      <div class="service-card svc-3">
+        <div class="svc-icon">🎨</div>
+        <h3>Diseño Gráfico & Marca</h3>
+        <p>Identidad visual y piezas gráficas que hacen que tu marca destaque en cualquier canal.</p>
+        <ul>
+          <li>Identidad visual y branding</li>
+          <li>Presencia omnicanal</li>
+          <li>Posts, reels y contenido social</li>
+          <li>Catálogos y materiales impresos</li>
+          <li>Diseño para marcas personales</li>
+        </ul>
+        <a href="https://wa.me/584129126548?text=Hola%20EBMG%20360%20%F0%9F%91%8B%20Me%20interesa%20el%20servicio%20de%20Dise%C3%B1o%20Gr%C3%A1fico." target="_blank" rel="noopener" class="svc-link">Potenciar mi marca →</a>
+      </div>
+
+      <div class="service-card svc-4">
+        <div class="svc-icon">🎓</div>
+        <h3>Formación & Academia</h3>
+        <p>Aprende las habilidades digitales del futuro con cursos prácticos potenciados por IA.</p>
+        <ul>
+          <li>Cursos de modelos de IA (ChatGPT, Gemini, Claude)</li>
+          <li>Generación multimedia con IA</li>
+          <li>Programación moderna + IA</li>
+          <li>Mentorías personalizadas</li>
+          <li>Certificaciones y proyectos reales</li>
+        </ul>
+        <a href="#cursos" class="svc-link">Ver cursos disponibles →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CURSOS IA ============ -->
+<section id="cursos" class="courses">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Academia EBMG</div>
+      <h2>Aprende <span class="gradient-text">IA y Programación</span> con proyectos reales</h2>
+      <p>Cursos diseñados para emprendedores, profesionales y estudiantes que quieren dominar las herramientas del futuro.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <span class="course-tag">IA Generativa</span>
+        <h4>Domina ChatGPT, Gemini y Claude</h4>
+        <p>Prompting avanzado, automatización de tareas y flujos de trabajo con los modelos más potentes del mercado.</p>
+        <div class="course-meta"><span>📚 8 módulos</span><span>⏱ 20h</span></div>
+      </div>
+      <div class="course-card">
+        <span class="course-tag">Multimedia IA</span>
+        <h4>Generación de Imagen, Video y Audio</h4>
+        <p>Crea contenido visual y audiovisual profesional con Midjourney, Runway, ElevenLabs y más.</p>
+        <div class="course-meta"><span>📚 6 módulos</span><span>⏱ 15h</span></div>
+      </div>
+      <div class="course-card">
+        <span class="course-tag">Programación</span>
+        <h4>Programación Moderna con IA</h4>
+        <p>Aprende a programar usando IA como copiloto: HTML, CSS, JS, Python y desarrollo web full-stack.</p>
+        <div class="course-meta"><span>📚 12 módulos</span><span>⏱ 40h</span></div>
+      </div>
+      <div class="course-card">
+        <span class="course-tag">Negocios</span>
+        <h4>IA para Emprendedores</h4>
+        <p>Automatiza tu negocio, genera contenido y multiplica tus ventas con herramientas de IA accesibles.</p>
+        <div class="course-meta"><span>📚 5 módulos</span><span>⏱ 10h</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="https://wa.me/584129126548?text=Hola%20EBMG%20360%20%F0%9F%91%8B%20Quiero%20informaci%C3%B3n%20sobre%20los%20cursos%20de%20IA%20y%20Programaci%C3%B3n." target="_blank" rel="noopener" class="btn btn-primary">Reservar cupo en la academia</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACADÉMICO ============ -->
+<section id="academico">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Apoyo Académico</div>
+      <h2>Proyectos de investigación y <span class="gradient-text">material visual educativo</span></h2>
+      <p>Acompañamiento profesional para estudiantes de bachillerato y universidad. Calidad, originalidad y cumplimiento garantizados.</p>
+    </div>
+    <div class="academic-grid">
+      <div class="academic-visual" id="academicVisual">
+        <img src="" alt="Apoyo académico" id="academicImg" />
+      </div>
+      <div class="academic-list">
+        <div class="academic-item">
+          <div class="num">01</div>
+          <div>
+            <h4>Tesis y monografías</h4>
+            <p>Investigaciones estructuradas con rigor académico, normas APA/ISO y asesoría metodológica completa.</p>
+          </div>
+        </div>
+        <div class="academic-item">
+          <div class="num">02</div>
+          <div>
+            <h4>Proyectos tecnológicos y científicos</h4>
+            <p>Desarrollo de proyectos de grado, prototipos y experimentos con enfoque innovador.</p>
+          </div>
+        </div>
+        <div class="academic-item">
+          <div class="num">03</div>
+          <div>
+            <h4>Diapositivas profesionales</h4>
+            <p>Presentaciones visuales de alto impacto para defensas, clases y ponencias.</p>
+          </div>
+        </div>
+        <div class="academic-item">
+          <div class="num">04</div>
+          <div>
+            <h4>Infografías y mapas mentales</h4>
+            <p>Material visual interactivo que sintetiza información compleja de forma clara y atractiva.</p>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <a href="https://wa.me/584129126548?text=Hola%20EBMG%20360%20%F0%9F%91%8B%20Necesito%20apoyo%20con%20un%20proyecto%20acad%C3%A9mico." target="_blank" rel="noopener" class="btn btn-primary">Solicitar apoyo académico</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<div class="container">
+  <div class="cta-band">
+    <h2>¿Listo para llevar tu proyecto al <span class="gradient-text">siguiente nivel</span>?</h2>
+    <p>Hablemos. Nuestro asistente IA está disponible 24/7 para orientarte, o escríbenos directamente por WhatsApp.</p>
+    <div class="btns">
+      <a href="https://wa.me/584129126548?text=Hola%20EBMG%20360%20%F0%9F%91%8B%20Quiero%20una%20cotizaci%C3%B3n%20personalizada." target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2.1 3.2 5 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <button class="btn btn-ghost" onclick="openBot()">Hablar con el asistente IA</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <a href="#" class="logo">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230a0f1c'/%3E%3Cstop offset='1' stop-color='%2305070d'/%3E%3C/linearGradient%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e0e8f0'/%3E%3Cstop offset='0.5' stop-color='%238899aa'/%3E%3Cstop offset='1' stop-color='%23334455'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300d9ff'/%3E%3Cstop offset='1' stop-color='%230066cc'/%3E%3C/linearGradient%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300d9ff'/%3E%3Cstop offset='1' stop-color='%230055ff'/%3E%3C/linearGradient%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='2' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='98' fill='url(%23bg)'/%3E%3Ctext x='100' y='95' font-family='Arial Black, sans-serif' font-weight='900' font-size='32' fill='url(%23g1)' text-anchor='middle'%3EEBMG%3C/text%3E%3Ctext x='100' y='130' font-family='Arial Black, sans-serif' font-weight='900' font-size='32' fill='url(%23g2)' filter='url(%23glow)' text-anchor='middle'%3E360%3C/text%3E%3Ctext x='100' y='155' font-family='Arial, sans-serif' font-weight='400' font-size='11' fill='%2399aabb' letter-spacing='4' text-anchor='middle'%3EDIGITAL%3C/text%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='url(%23g3)' stroke-width='3' filter='url(%23glow)'/%3E%3Cpath d='M 100 15 A 85 85 0 1 1 15 100' fill='none' stroke='url(%23g3)' stroke-width='3' stroke-linecap='round' filter='url(%23glow)'/%3E%3Cpolygon points='15,90 5,100 15,110' fill='%2300d9ff' filter='url(%23glow)'/%3E%3C/svg%3E" alt="EBMG 360 Digital" class="logo-img" />
+          <div class="logo-text">
+            <span class="brand">EBMG <span class="gradient-text">360</span></span>
+            <small>Digital</small>
+          </div>
+        </a>
+        <p>Soluciones digitales 360° que integran Desarrollo Web, Inteligencia Artificial, Diseño Gráfico, Formación y Apoyo Académico.</p>
+        <div class="social-row">
+          <a href="https://wa.me/584129126548?text=Hola%20EBMG%20360%20%F0%9F%91%8B%20Vengo%20del%20sitio%20web." target="_blank" rel="noopener" title="Chatea por WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2.1 3.2 5 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+          </a>
+          <a href="https://instagram.com/ezequielbenjamin1202" target="_blank" rel="noopener" title="Síguenos en Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://tiktok.com/@ezequielmedina630" target="_blank" rel="noopener" title="Síguenos en TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.87a8.16 8.16 0 0 0 4.77 1.52V7a4.85 4.85 0 0 1-1.84-.31z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <a href="#servicios">Desarrollo Web</a>
+        <a href="#servicios">Inteligencia Artificial</a>
+        <a href="#servicios">Diseño Gráfico</a>
+        <a href="#cursos">Academia IA</a>
+        <a href="#academico">Apoyo Académico</a>
+      </div>
+      <div class="footer-col">
+        <h5>Enlaces</h5>
+        <a href="#cursos">Cursos</a>
+        <a href="#academico">Académico</a>
+        <a href="#" onclick="openBot();return false;">Asistente IA</a>
+        <a href="https://wa.me/584129126548" target="_blank" rel="noopener">Contacto directo</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <a href="https://wa.me/584129126548" target="_blank" rel="noopener">📱 +58 412 912 6548</a>
+        <a href="https://instagram.com/ezequielbenjamin1202" target="_blank" rel="noopener">📷 @ezequielbenjamin1202</a>
+        <a href="https://tiktok.com/@ezequielmedina630" target="_blank" rel="noopener">🎵 @ezequielmedina630</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 EBMG 360 Digital · Todos los derechos reservados.</div>
+      <div>Hecho con 🤖 IA y ☕ café</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FLOAT ============ -->
+<a href="https://wa.me/584129126548?text=Hola%20EBMG%20360%20%F0%9F%91%8B%20Quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." target="_blank" rel="noopener" class="wa-float" title="Chatea por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2.1 3.2 5 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<!-- ============ AI BOT WIDGET ============ -->
+<button class="bot-launcher" id="botLauncher" onclick="toggleBot()" title="EBMG Bot 360">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="6" width="18" height="14" rx="3"/>
+    <path d="M12 2v4M8 20v2M16 20v2"/>
+    <circle cx="9" cy="13" r="1" fill="currentColor"/>
+    <circle cx="15" cy="13" r="1" fill="currentColor"/>
+  </svg>
+  <span class="pulse"></span>
+</button>
+
+<div class="bot-window" id="botWindow">
+  <div class="bot-header">
+    <div class="bot-avatar" id="botAvatar">
+      <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230a0f1c'/%3E%3Cstop offset='1' stop-color='%2305070d'/%3E%3C/linearGradient%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e0e8f0'/%3E%3Cstop offset='0.5' stop-color='%238899aa'/%3E%3Cstop offset='1' stop-color='%23334455'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300d9ff'/%3E%3Cstop offset='1' stop-color='%230066cc'/%3E%3C/linearGradient%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300d9ff'/%3E%3Cstop offset='1' stop-color='%230055ff'/%3E%3C/linearGradient%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='2' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='98' fill='url(%23bg)'/%3E%3Ctext x='100' y='95' font-family='Arial Black, sans-serif' font-weight='900' font-size='32' fill='url(%23g1)' text-anchor='middle'%3EEBMG%3C/text%3E%3Ctext x='100' y='130' font-family='Arial Black, sans-serif' font-weight='900' font-size='32' fill='url(%23g2)' filter='url(%23glow)' text-anchor='middle'%3E360%3C/text%3E%3Ctext x='100' y='155' font-family='Arial, sans-serif' font-weight='400' font-size='11' fill='%2399aabb' letter-spacing='4' text-anchor='middle'%3EDIGITAL%3C/text%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='url(%23g3)' stroke-width='3' filter='url(%23glow)'/%3E%3Cpath d='M 100 15 A 85 85 0 1 1 15 100' fill='none' stroke='url(%23g3)' stroke-width='3' stroke-linecap='round' filter='url(%23glow)'/%3E%3Cpolygon points='15,90 5,100 15,110' fill='%2300d9ff' filter='url(%23glow)'/%3E%3C/svg%3E" alt="Bot" />
+    </div>
+    <div class="bot-header-info">
+      <h4>EBMG Bot 360</h4>
+      <span>● En línea · IA activa</span>
+    </div>
+    <button class="bot-close" onclick="toggleBot()" aria-label="Cerrar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="bot-messages" id="botMessages"></div>
+  <div class="bot-input">
+    <button class="voice-btn" id="voiceBtn" title="Hablar por voz" onclick="toggleVoice()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+    </button>
+    <input type="text" id="botInput" placeholder="Escribe tu mensaje..." onkeydown="if(event.key==='Enter')sendMessage()" />
+    <button class="send-btn" onclick="sendMessage()" aria-label="Enviar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+const LOGO_SVG = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230a0f1c'/%3E%3Cstop offset='1' stop-color='%2305070d'/%3E%3C/linearGradient%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e0e8f0'/%3E%3Cstop offset='0.5' stop-color='%238899aa'/%3E%3Cstop offset='1' stop-color='%23334455'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300d9ff'/%3E%3Cstop offset='1' stop-color='%230066cc'/%3E%3C/linearGradient%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300d9ff'/%3E%3Cstop offset='1' stop-color='%230055ff'/%3E%3C/linearGradient%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='2' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='98' fill='url(%23bg)'/%3E%3Ctext x='100' y='95' font-family='Arial Black, sans-serif' font-weight='900' font-size='32' fill='url(%23g1)' text-anchor='middle'%3EEBMG%3C/text%3E%3Ctext x='100' y='130' font-family='Arial Black, sans-serif' font-weight='900' font-size='32' fill='url(%23g2)' filter='url(%23glow)' text-anchor='middle'%3E360%3C/text%3E%3Ctext x='100' y='155' font-family='Arial, sans-serif' font-weight='400' font-size='11' fill='%2399aabb' letter-spacing='4' text-anchor='middle'%3EDIGITAL%3C/text%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='url(%23g3)' stroke-width='3' filter='url(%23glow)'/%3E%3Cpath d='M 100 15 A 85 85 0 1 1 15 100' fill='none' stroke='url(%23g3)' stroke-width='3' stroke-linecap='round' filter='url(%23glow)'/%3E%3Cpolygon points='15,90 5,100 15,110' fill='%2300d9ff' filter='url(%23glow)'/%3E%3C/svg%3E";
+
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.style.boxShadow = window.scrollY>20 ? '0 4px 30px rgba(0,0,0,.3)' : 'none';
+});
+
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+document.querySelectorAll('.service-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    card.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+document.getElementById('academicImg').src = `data:image/svg+xml;utf8,`+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2300d9ff' stop-opacity='.25'/><stop offset='1' stop-color='%23a855f7' stop-opacity='.25'/></linearGradient></defs><rect width='600' height='450' fill='%230a0f1c'/><rect width='600' height='450' fill='url(%23g)'/><g transform='translate(300 200)'><rect x='-120' y='-60' width='240' height='160' rx='12' fill='%23111827' stroke='%2300d9ff' stroke-width='1.5'/><rect x='-100' y='-40' width='140' height='8' rx='4' fill='%2300d9ff' opacity='.6'/><rect x='-100' y='-20' width='200' height='6' rx='3' fill='%2394a3b8' opacity='.4'/><rect x='-100' y='-5' width='180' height='6' rx='3' fill='%2394a3b8' opacity='.4'/><rect x='-100' y='10' width='160' height='6' rx='3' fill='%2394a3b8' opacity='.4'/><circle cx='70' cy='50' r='25' fill='%23a855f7' opacity='.3'/><text x='70' y='57' text-anchor='middle' fill='%23a855f7' font-family='sans-serif' font-size='20' font-weight='700'>A+</text></g><text x='300' y='380' text-anchor='middle' fill='%23e2e8f0' font-family='sans-serif' font-size='18' font-weight='600'>Apoyo Académico Profesional</text></svg>`);
+
+const WA_NUMBER = '584129126548';
+const botMessages = document.getElementById('botMessages');
+const botInput = document.getElementById('botInput');
+
+const state = {
+  step:'greeting',
+  category:'',
+  name:'',
+  contact:'',
+  need:'',
+};
+
+const CATEGORY_MAP = {
+  'web':'Desarrollo Web / Sistemas',
+  'ia':'Cursos de IA y Programación',
+  'diseno':'Diseño Gráfico',
+  'academico':'Proyecto Académico',
+  'otro':'Consulta general',
+};
+
+function openBot(){
+  const w = document.getElementById('botWindow');
+  w.classList.add('open');
+  if(botMessages.children.length===0){
+    setTimeout(()=>startConversation(),400);
+  }
+}
+function closeBot(){ document.getElementById('botWindow').classList.remove('open'); }
+function toggleBot(){
+  const w = document.getElementById('botWindow');
+  if(w.classList.contains('open')) closeBot(); else openBot();
+}
+
+function addMessage(text,who='bot',html=''){
+  const m = document.createElement('div');
+  m.className = 'msg '+who;
+  const avatarContent = who==='bot'
+    ? `<img src="${LOGO_SVG}" alt="Bot" />`
+    : (state.name?state.name[0].toUpperCase():'U');
+  m.innerHTML = `
+    <div class="msg-avatar">${avatarContent}</div>
+    <div>
+      <div class="msg-bubble">${html||text}</div>
+    </div>
+  `;
+  botMessages.appendChild(m);
+  botMessages.scrollTop = botMessages.scrollHeight;
+}
+
+function addQuickReplies(options){
+  const wrap = document.createElement('div');
+  wrap.className = 'quick-replies';
+  wrap.style.marginLeft = '38px';
+  options.forEach(o=>{
+    const b = document.createElement('button');
+    b.className = 'quick-reply';
+    b.textContent = o.label;
+    b.onclick = ()=>{
+      wrap.remove();
+      addMessage(o.label,'user');
+      o.action();
+    };
+    wrap.appendChild(b);
+  });
+  botMessages.appendChild(wrap);
+  botMessages.scrollTop = botMessages.scrollHeight;
+}
+
+function showTyping(){
+  const t = document.createElement('div');
+  t.className = 'msg bot';
+  t.id = 'typingIndicator';
+  t.innerHTML = `<div class="msg-avatar"><img src="${LOGO_SVG}" alt="Bot" /></div><div class="typing"><span></span><span></span><span></span></div>`;
+  botMessages.appendChild(t);
+  botMessages.scrollTop = botMessages.scrollHeight;
+}
+function hideTyping(){
+  const t = document.getElementById('typingIndicator');
+  if(t) t.remove();
+}
+
+function botReply(text,delay=900,cb){
+  showTyping();
+  setTimeout(()=>{
+    hideTyping();
+    addMessage(text,'bot');
+    if(cb) setTimeout(cb,300);
+  },delay);
+}
+
+function startConversation(){
+  botReply('¡Hola! 👋 Soy <strong>EBMG Bot 360</strong>, tu asistente virtual. Estoy aquí para ayudarte a encontrar la solución digital perfecta. ¿En qué área te puedo orientar hoy?',1000,()=>{
+    addQuickReplies([
+      {label:'🌐 Desarrollo Web', action:()=>selectCategory('web')},
+      {label:'🤖 Cursos de IA', action:()=>selectCategory('ia')},
+      {label:'🎨 Diseño Gráfico', action:()=>selectCategory('diseno')},
+      {label:'🎓 Proyecto Académico', action:()=>selectCategory('academico')},
+      {label:'💬 Otra consulta', action:()=>selectCategory('otro')},
+    ]);
+  });
+}
+
+function selectCategory(cat){
+  state.category = cat;
+  const labels = {
+    web:'¡Excelente elección! 🌐 Desarrollamos páginas web, landing pages y sistemas a medida. Para darte la mejor propuesta, ¿cuál es tu nombre?',
+    ia:'¡Perfecto! 🤖 Tenemos cursos de IA y Programación para todos los niveles. Para enviarte información personalizada, ¿cuál es tu nombre?',
+    diseno:'¡Genial! 🎨 Creamos identidades visuales y contenido de alto impacto. Para cotizar tu proyecto, ¿cuál es tu nombre?',
+    academico:'¡Claro que sí! 🎓 Apoyamos tesis, monografías, diapositivas y más. Para orientarte mejor, ¿cuál es tu nombre?',
+    otro:'¡Con gusto te ayudo! 💬 Para conectarte con el equipo correcto, ¿cuál es tu nombre?',
+  };
+  state.step = 'name';
+  botReply(labels[cat],900);
+}
+
+function askContact(){
+  state.step = 'contact';
+  botReply('Un gusto, <strong>'+state.name+'</strong> ✨. Ahora, ¿me compartes tu WhatsApp o correo electrónico para que un asesor te contacte?');
+}
+
+function askNeed(){
+  state.step = 'need';
+  const prompts = {
+    web:'Cuéntame en pocas palabras: ¿qué tipo de proyecto web necesitas? (ej. landing page, tienda online, sistema CRM...)',
+    ia:'¿Qué te gustaría aprender específicamente? (ej. ChatGPT, generación de imágenes, programación con IA...)',
+    diseno:'¿Qué necesitas diseñar? (ej. logo, identidad de marca, posts para redes, flyers...)',
+    academico:'¿Qué tipo de apoyo académico necesitas? (tesis, diapositivas, infografía, proyecto...)',
+    otro:'¿En qué te puedo ayudar exactamente?',
+  };
+  botReply(prompts[state.category],900);
+}
+
+function buildSummaryAndRedirect(){
+  state.step = 'done';
+  const cat = CATEGORY_MAP[state.category];
+  const summary = `¡Hola EBMG 360 Digital! 👋%0A%0A*Nombre:* ${state.name}%0A*Contacto:* ${state.contact}%0A*Servicio de interés:* ${cat}%0A*Detalle:* ${state.need}%0A%0AEnviado desde el asistente web.`;
+  
+  botReply('¡Perfecto! 🎉 He registrado tu información. En unos momentos un asesor humano te contactará.',1000,()=>{
+    setTimeout(()=>{
+      botReply('Mientras tanto, ¿quieres hablar <strong>ahora mismo</strong> con el equipo por WhatsApp? Te dejo el mensaje listo para enviar 👇',900,()=>{
+        addQuickReplies([
+          {label:'📲 Ir a WhatsApp ahora', action:()=>{
+            window.open(`https://wa.me/${WA_NUMBER}?text=${summary}`,'_blank');
+            addMessage('¡Redirigiendo a WhatsApp! 🚀 Un asesor te responderá en breve.','bot');
+          }},
+          {label:'🔄 Empezar de nuevo', action:()=>{
+            Object.assign(state,{step:'greeting',category:'',name:'',contact:'',need:''});
+            botMessages.innerHTML='';
+            startConversation();
+          }},
+        ]);
+      });
+    },600);
+  });
+}
+
+function sendMessage(){
+  const txt = botInput.value.trim();
+  if(!txt) return;
+  addMessage(txt,'user');
+  botInput.value = '';
+
+  if(state.step==='name'){
+    state.name = txt;
+    askContact();
+  } else if(state.step==='contact'){
+    state.contact = txt;
+    askNeed();
+  } else if(state.step==='need'){
+    state.need = txt;
+    buildSummaryAndRedirect();
+  } else if(state.step==='done'){
+    botReply('Ya registré tu solicitud. Si quieres agregar algo más, puedes escribirlo aquí o ir directamente a WhatsApp 👇',800,()=>{
+      const cat = CATEGORY_MAP[state.category];
+      const summary = `¡Hola EBMG 360! 👋 Soy ${state.name}.%0A%0A${txt}%0A%0A(Servicio: ${cat})`;
+      addQuickReplies([
+        {label:'📲 Enviar mensaje extra por WhatsApp', action:()=>window.open(`https://wa.me/${WA_NUMBER}?text=${summary}`,'_blank')},
+      ]);
+    });
+  } else {
+    botReply('Cuéntame más para poder ayudarte 😊',700);
+  }
+}
+
+const voiceBtn = document.getElementById('voiceBtn');
+let recognition = null;
+let isRecording = false;
+
+if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = 'es-ES';
+  recognition.interimResults = false;
+  recognition.continuous = false;
+
+  recognition.onresult = (e)=>{
+    const transcript = e.results[0][0].transcript;
+    botInput.value = transcript;
+    stopRecording();
+    setTimeout(()=>sendMessage(),300);
+  };
+  recognition.onerror = (e)=>{
+    console.warn('Speech error',e.error);
+    stopRecording();
+    if(e.error==='not-allowed'){
+      addMessage('⚠️ No pude acceder al micrófono. Por favor, permite el acceso en tu navegador.','bot');
+    }
+  };
+  recognition.onend = ()=>stopRecording();
+} else {
+  voiceBtn.style.opacity = '.4';
+  voiceBtn.title = 'Tu navegador no soporta reconocimiento de voz';
+  voiceBtn.onclick = ()=>{
+    addMessage('⚠️ Tu navegador no soporta entrada por voz. Prueba con Chrome o Edge.','bot');
+  };
+}
+
+function toggleVoice(){
+  if(!recognition) return;
+  if(isRecording) recognition.stop();
+  else {
+    try{
+      recognition.start();
+      isRecording = true;
+      voiceBtn.classList.add('recording');
+      voiceBtn.title = 'Escuchando... (clic para detener)';
+    }catch(e){console.warn(e)}
+  }
+}
+function stopRecording(){
+  isRecording = false;
+  voiceBtn.classList.remove('recording');
+  voiceBtn.title = 'Hablar por voz';
+}
+</script>
+
+</body>
+</html>
